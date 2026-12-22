@@ -6,7 +6,7 @@
   "companies": "node --env-file=.env server/scripts/companies.js",
   "infosys": "node --env-file=.env server/scripts/infosys.js",
   "build": "vite build",
-  "start": "npm run build && node --env-file=.env server/index.js",
+  "start": "node server/index.js",
   "import": "node --env-file=.env server/scripts/import-sheets.js",
   "seed": "npm run import && node --env-file=.env server/scripts/seed.js",
   "migrate": "node --env-file=.env server/scripts/migrate.js",
