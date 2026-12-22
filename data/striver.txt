@@ -1,0 +1,478 @@
+0 remaining
+1	User Input / Output	Easy	GFG
+2	Data Types in C++	Easy	GFG
+3	If-Else Statements	Easy	GFG
+4	Switch Statement	Easy	GFG
+5	Arrays & Strings	Easy	LC
+6	For Loops	Easy	LC
+7	While Loops	Easy	GFG
+8	Functions (Pass by Ref & Value)	Easy	GFG
+9	Time & Space Complexity	Easy	LC
+10	Pattern 1: Right-Angled Triangle	Easy	GFG
+11	Pattern 2: Right-Angled Number Pyramid	Easy	GFG
+12	Pattern 3: Right-Angled Number Pyramid II	Easy	GFG
+13	Pattern 4: Inverted Right Pyramid	Easy	GFG
+14	Pattern 5: Inverted Number Pyramid	Easy	GFG
+15	Pattern 6: Inverted Number Pyramid II	Easy	GFG
+16	Pattern 7: Star Pyramid	Easy	GFG
+17	Pattern 8: Inverted Star Pyramid	Easy	GFG
+18	Pattern 9: Diamond Star Pattern	Easy	GFG
+19	Pattern 10: Half Diamond	Easy	GFG
+20	Pattern 11: Binary Triangle	Easy	GFG
+21	Pattern 12: Number Crown	Easy	GFG
+22	Pattern 13: Increasing Number Triangle	Easy	GFG
+23	Pattern 14: Increasing Letter Triangle	Easy	GFG
+24	Pattern 15: Inverted Letter Triangle	Easy	GFG
+25	Pattern 16: Alpha Ramp	Easy	GFG
+26	Pattern 17: Alpha Hill	Easy	GFG
+27	Pattern 18: Alpha Triangle	Easy	GFG
+28	Pattern 19: Symmetric Void	Easy	GFG
+29	Pattern 20: Symmetric Butterfly	Easy	GFG
+30	Pattern 21: Hollow Rectangle	Easy	GFG
+31	Pattern 22: Full Star Diamond	Easy	GFG
+32	C++ STL (Containers & Algorithms)	Easy	GFG
+33	Count Digits	Easy	GFG
+34	Reverse a Number	Easy	LC
+35	Check Palindrome Number	Easy	LC
+36	GCD / HCF	Easy	GFG
+37	Armstrong Numbers	Easy	GFG
+38	Print all Divisors	Easy	GFG
+39	Check for Prime	Easy	GFG
+40	Recursion — Print 1 to N	Easy	GFG
+41	Recursion — Print N to 1	Easy	GFG
+42	Recursion — Sum of First N Numbers	Easy	GFG
+43	Recursion — Factorial of N	Easy	GFG
+44	Recursion — Reverse an Array	Easy	GFG
+45	Recursion — Check String Palindrome	Easy	LC
+46	Fibonacci Number	Easy	LC
+47	Hashing Theory	Easy	LC
+48	Counting Frequencies of Array Elements	Easy	GFG
+49	Find Highest/Lowest Frequency Element	Easy	LC
+50	Longest Subarray with Sum K (Positives)	Medium	GFG
+51	Longest Subarray with Sum 0	Medium	GFG
+0 remaining
+52	Selection Sort	Easy	GFG
+53	Bubble Sort	Easy	GFG
+54	Insertion Sort	Easy	LC
+55	Merge Sort	Medium	LC
+56	Quick Sort	Medium	GFG
+0 remaining
+57	Largest Element in Array	Easy	LC
+58	Second Largest Element	Easy	LC
+59	Check if Array is Sorted	Easy	LC
+60	Remove Duplicates from Sorted Array	Easy	LC
+61	Left Rotate Array by One Place	Easy	GFG
+62	Left Rotate Array by D Places	Easy	LC
+63	Move Zeros to End	Easy	LC
+64	Linear Search	Easy	GFG
+65	Union of Two Sorted Arrays	Easy	LC
+66	Missing Number in Array	Easy	LC
+67	Max Consecutive Ones	Easy	LC
+68	Find the Single Number	Easy	LC
+69	Two Sum	Easy	LC
+70	Sort Colors (Dutch National Flag)	Medium	LC
+71	Majority Element (>N/2)	Medium	LC
+72	Kadane's Algorithm (Max Subarray Sum)	Medium	LC
+73	Best Time to Buy & Sell Stock I	Easy	LC
+74	Rearrange Array by Sign	Medium	LC
+75	Next Permutation	Medium	LC
+76	Longest Consecutive Sequence	Medium	LC
+77	Set Matrix Zeroes	Medium	LC
+78	Rotate Image (Matrix)	Medium	LC
+79	Spiral Matrix	Medium	LC
+80	Subarray Sum Equals K	Medium	LC
+81	Pascal's Triangle	Easy	LC
+82	Majority Element II (>N/3)	Hard	LC
+83	3 Sum	Medium	LC
+84	4 Sum	Medium	LC
+85	Merge Overlapping Intervals	Medium	LC
+86	Merge Two Sorted Arrays Without Extra Space	Hard	LC
+87	Missing & Repeating Number	Hard	LC
+88	Count Inversions	Hard	GFG
+89	Reverse Pairs	Hard	LC
+90	Maximum Product Subarray	Medium	LC
+91	Find the Duplicate Number	Medium	LC
+92	Max Sum Rectangle in Matrix	Hard	LC
+93	3-Sum Closest to Target	Medium	LC
+94	4-Sum Count (4 Arrays)	Medium	LC
+95	Subarray with XOR = K	Medium	GFG
+96	Count Pairs with Given Sum	Easy	GFG
+97	Watering Plants II	Medium	LC
+0 remaining
+98	Binary Search	Easy	LC
+99	Lower Bound	Easy	GFG
+100	Upper Bound	Easy	GFG
+101	Search Insert Position	Easy	LC
+102	First & Last Occurrence	Medium	LC
+103	Count Occurrences in Sorted Array	Easy	GFG
+104	Search in Rotated Sorted Array I	Medium	LC
+105	Search in Rotated Sorted Array II	Medium	LC
+106	Find Minimum in Rotated Sorted Array	Medium	LC
+107	Find Out How Many Times Array Rotated	Easy	GFG
+108	Single Element in Sorted Array	Medium	LC
+109	Find Peak Element	Medium	LC
+110	Sqrt(x)	Easy	LC
+111	Nth Root of M	Medium	GFG
+112	Koko Eating Bananas	Medium	LC
+113	Minimum Days to Make M Bouquets	Medium	LC
+114	Find the Smallest Divisor	Medium	LC
+115	Capacity to Ship Packages in D Days	Medium	LC
+116	Kth Missing Positive Number	Easy	LC
+117	Aggressive Cows	Hard	GFG
+118	Allocate Books	Hard	GFG
+119	Split Array Largest Sum	Hard	LC
+120	Painter's Partition	Hard	GFG
+121	Minimize Max Distance to Gas Station	Hard	LC
+122	Median of Two Sorted Arrays	Hard	LC
+123	Kth Element of Two Sorted Arrays	Medium	GFG
+124	Find Row with Maximum 1s	Easy	LC
+125	Search in 2D Matrix	Medium	LC
+126	Search in 2D Matrix II	Medium	LC
+127	Find Peak Element II	Hard	LC
+128	Matrix Median	Hard	GFG
+0 remaining
+129	Remove Outermost Parentheses	Easy	LC
+130	Reverse Words in a String	Medium	LC
+131	Largest Odd Number in String	Easy	LC
+132	Longest Common Prefix	Easy	LC
+133	Isomorphic Strings	Easy	LC
+134	Check if Strings are Rotations	Easy	LC
+135	Valid Anagram	Easy	LC
+136	Sort Characters by Frequency	Medium	LC
+137	Maximum Nesting Depth of Parentheses	Easy	LC
+138	Roman to Integer	Easy	LC
+139	String to Integer (atoi)	Medium	LC
+140	Count Substrings with Same Start & End	Medium	GFG
+141	Longest Palindromic Substring	Medium	LC
+142	Sum of Beauty of All Substrings	Medium	LC
+143	Minimum Characters to Add to Make Palindrome	Hard	LC
+0 remaining
+144	Introduction to Linked List	Easy	LC
+145	Insert at End of Linked List	Easy	GFG
+146	Delete Last Node of Linked List	Easy	GFG
+147	Find Length of Linked List	Easy	GFG
+148	Search in Linked List	Easy	GFG
+149	Introduction to Doubly Linked List	Easy	LC
+150	Insert in Doubly Linked List	Easy	LC
+151	Delete in Doubly Linked List	Easy	LC
+152	Reverse a Doubly Linked List	Easy	LC
+153	Find Pairs with Given Sum in DLL	Medium	LC
+154	Remove Duplicates from Sorted DLL	Easy	LC
+155	Middle of Linked List	Easy	LC
+156	Reverse Linked List	Easy	LC
+157	Detect Cycle in LL (Floyd's)	Easy	LC
+158	Find Length of Loop	Easy	LC
+159	Check if Palindrome LL	Easy	LC
+160	Segregate Odd/Even Nodes	Medium	LC
+161	Remove Nth Node from Back	Medium	LC
+162	Delete Node Without Head	Easy	LC
+163	Sort LL of 0s 1s 2s	Easy	GFG
+164	Add 1 to Number Represented as LL	Medium	GFG
+165	Add Two Numbers	Medium	LC
+166	Intersection of Two Linked Lists	Easy	LC
+167	Starting Point of Cycle	Medium	LC
+168	Reverse LL in Groups of K	Hard	LC
+169	Rotate a Linked List	Medium	LC
+170	Clone LL with Random Pointer	Hard	LC
+171	Flatten a Linked List	Hard	LC
+172	Sort Linked List (Merge Sort)	Medium	LC
+173	Delete All Occurrences of Key in DLL	Medium	GFG
+174	Merge K Sorted Linked Lists	Hard	LC
+0 remaining
+175	Recursion — Print Name N Times	Easy	GFG
+176	Recursion — Sum of First N Numbers	Easy	GFG
+177	Pow(x, n) — Fast Exponentiation	Medium	LC
+178	Count Good Numbers	Medium	LC
+179	Sort a Stack using Recursion	Medium	LC
+180	Reverse a Stack using Recursion	Medium	LC
+181	Generate All Subsequences	Medium	LC
+182	Combination Sum I	Medium	LC
+183	Combination Sum II	Medium	LC
+184	Subset Sum I	Medium	LC
+185	Subset Sum II (Unique)	Medium	LC
+186	Combination Sum III	Medium	LC
+187	Letter Combinations of Phone Number	Medium	LC
+188	Permutations I	Medium	LC
+189	Permutations II	Medium	LC
+190	N-Queens	Hard	LC
+191	Sudoku Solver	Hard	LC
+192	Word Search	Medium	LC
+193	Palindrome Partitioning	Medium	LC
+0 remaining
+194	Check if ith Bit is Set	Easy	LC
+195	Check if Number is Odd or Even	Easy	GFG
+196	Check if Number is Power of Two	Easy	LC
+197	Count Set Bits (Kernighan's Algorithm)	Easy	LC
+198	Set/Unset the Rightmost Unset Bit	Easy	GFG
+199	Swap Two Numbers using XOR	Easy	GFG
+200	Divide Two Integers Without /	Medium	LC
+201	Single Number II	Medium	LC
+202	Single Number III	Medium	LC
+203	Find XOR from L to R	Medium	LC
+204	XOR Queries of Subarray	Medium	LC
+205	Count Total Set Bits from 1 to N	Medium	GFG
+206	Find the Minimum XOR Pair	Medium	LC
+207	Reverse Bits	Easy	LC
+208	Counting Bits (DP + Bit)	Easy	LC
+209	Generate Subsets using Bitmask	Medium	LC
+210	Power Set	Medium	LC
+211	XOR Beauty of Array	Medium	LC
+0 remaining
+212	Implement Stack using Arrays	Easy	LC
+213	Implement Queue using Arrays	Easy	LC
+214	Implement Stack using Queue	Easy	LC
+215	Implement Queue using Stack	Easy	LC
+216	Implement Stack using Linked List	Easy	LC
+217	Implement Queue using Linked List	Easy	LC
+218	Valid Parentheses	Easy	LC
+219	Infix to Postfix Conversion	Easy	GFG
+220	Prefix to Infix Conversion	Easy	GFG
+221	Postfix to Infix Conversion	Easy	GFG
+222	Next Greater Element I	Easy	LC
+223	Next Greater Element II	Medium	LC
+224	Next Smaller Element	Medium	LC
+225	Sum of Subarray Minimums	Medium	LC
+226	Asteroid Collision	Medium	LC
+227	Sum of Subarray Ranges	Medium	LC
+228	Remove K Digits	Medium	LC
+229	132 Pattern	Medium	LC
+230	Maximum Width Ramp	Medium	LC
+231	Stock Span Problem	Medium	LC
+232	Min Stack	Medium	LC
+233	LRU Cache	Hard	LC
+234	LFU Cache	Hard	LC
+235	The Celebrity Problem	Medium	LC
+236	Trapping Rain Water	Hard	LC
+237	Largest Rectangle in Histogram	Hard	LC
+238	Maximal Rectangle	Hard	LC
+239	Sliding Window Maximum	Hard	LC
+240	Maximum Frequency Stack	Hard	LC
+241	Number of Visible People in Queue	Hard	LC
+242	Sort a Stack	Medium	GFG
+0 remaining
+243	Longest Substring Without Repeating Chars	Medium	LC
+244	Max Consecutive Ones III	Medium	LC
+245	Fruits into Baskets	Medium	LC
+246	Longest Repeating Character Replacement	Medium	LC
+247	Binary Subarrays with Sum	Medium	LC
+248	Count Nice Subarrays	Medium	LC
+249	Substrings with All 3 Characters	Medium	LC
+250	Subarrays with K Different Integers	Hard	LC
+251	Minimum Window Substring	Hard	LC
+252	Minimum Window Subsequence	Hard	LC
+253	Maximum Points from Cards	Medium	LC
+0 remaining
+254	Introduction to Heaps	Easy	LC
+255	Kth Largest Element in Stream	Easy	LC
+256	Kth Largest Element in Array	Medium	LC
+257	Kth Smallest Element	Medium	LC
+258	Sort K-Sorted (Nearly Sorted) Array	Medium	GFG
+259	Merge K Sorted Arrays	Hard	GFG
+260	Replace Element with Greatest on Right	Easy	LC
+261	Task Scheduler	Medium	LC
+262	Hand of Straights	Medium	LC
+263	Top K Frequent Elements	Medium	LC
+264	Sum of Elements Between K1 & K2 Smallest	Medium	LC
+265	Find Median from Data Stream	Hard	LC
+266	K Closest Points to Origin	Medium	LC
+267	Maximum Sum Combination	Medium	GFG
+268	Find K Pairs with Smallest Sums	Medium	LC
+269	Smallest Range Covering K Lists	Hard	LC
+0 remaining
+270	Assign Cookies	Easy	LC
+271	Fractional Knapsack	Medium	GFG
+272	Greedy Minimum Coins	Easy	LC
+273	Lemonade Change	Easy	LC
+274	Valid Parenthesis String	Medium	LC
+275	N Meetings in One Room	Medium	LC
+276	Minimum Platforms	Medium	LC
+277	Job Sequencing Problem	Medium	LC
+278	Candy	Hard	LC
+279	Jump Game I	Medium	LC
+280	Jump Game II	Medium	LC
+281	Insert Interval	Medium	LC
+282	Non-Overlapping Intervals	Medium	LC
+283	Minimum Number of Arrows to Burst Balloons	Medium	LC
+284	Page Faults in LRU	Medium	LC
+285	Gas Station	Medium	LC
+286	Indian Coins	Easy	GFG
+287	Job Scheduling	Medium	GFG
+0 remaining
+288	Binary Tree: Preorder Traversal	Easy	LC
+289	Binary Tree: Inorder Traversal	Easy	LC
+290	Binary Tree: Postorder Traversal	Easy	LC
+291	Level Order Traversal	Medium	LC
+292	Pre-In-Post Traversal in One Pass	Medium	CN
+293	Iterative Postorder Traversal (1 Stack)	Hard	LC
+294	Maximum Depth of Binary Tree	Easy	LC
+295	Check Balanced Binary Tree	Easy	LC
+296	Diameter of Binary Tree	Easy	LC
+297	Binary Tree Maximum Path Sum	Hard	LC
+298	Same Tree	Easy	LC
+299	Zig-Zag Level Order Traversal	Medium	LC
+300	Boundary Traversal	Medium	LC
+301	Vertical Order Traversal	Hard	LC
+302	Top View of Binary Tree	Medium	LC
+303	Bottom View of Binary Tree	Medium	LC
+304	Right/Left Side View of BT	Medium	LC
+305	Symmetric Tree	Easy	LC
+306	Lowest Common Ancestor (LCA)	Medium	LC
+307	Children Sum Property	Medium	CN
+308	All Nodes at Distance K	Medium	LC
+309	Minimum Time to Burn Tree	Hard	LC
+310	Count Complete Tree Nodes	Medium	LC
+311	Construct BT from Preorder & Inorder	Medium	LC
+312	Construct BT from Inorder & Postorder	Medium	LC
+313	Serialize & Deserialize Binary Tree	Hard	LC
+314	Flatten BT to Linked List	Medium	LC
+315	Find Duplicate Subtrees	Medium	LC
+316	Path Sum II (All Root-to-Leaf Paths)	Medium	LC
+317	Sum Root to Leaf Numbers	Medium	LC
+318	Maximum Width of Binary Tree	Medium	LC
+319	Check Mirror in N-Ary Trees	Easy	GFG
+320	Kth Ancestor of a Tree Node	Hard	LC
+321	Maximum Difference Between Node and Ancestor	Medium	LC
+322	Binary Tree Cameras	Hard	LC
+0 remaining
+323	Introduction to BST	Easy	LC
+324	Find Min/Max in BST	Easy	LC
+325	Floor/Ceil in BST	Medium	LC
+326	Insert into BST	Medium	LC
+327	Delete from BST	Medium	LC
+328	Kth Smallest in BST	Medium	LC
+329	Kth Largest in BST	Medium	LC
+330	Validate BST	Medium	LC
+331	LCA in BST	Easy	LC
+332	Construct BST from Preorder	Medium	LC
+333	Inorder Successor in BST	Medium	LC
+334	BST Iterator	Medium	LC
+335	Two Sum IV — Input is BST	Easy	LC
+336	Recover BST (Two Swapped Nodes)	Hard	LC
+337	Largest BST in Binary Tree	Hard	LC
+338	Serialize/Deserialize BST	Medium	LC
+0 remaining
+339	Graph Representation (Adj List/Matrix)	Easy	GFG
+340	BFS Traversal	Easy	GFG
+341	DFS Traversal	Easy	GFG
+342	Number of Provinces	Medium	LC
+343	Number of Islands	Medium	LC
+344	Flood Fill Algorithm	Easy	LC
+345	Rotten Oranges	Medium	LC
+346	Detect Cycle — Undirected (BFS)	Medium	LC
+347	0-1 Matrix (Shortest Distance from 0)	Medium	LC
+348	Check Bipartite Graph	Medium	LC
+349	Detect Cycle — Directed (DFS)	Medium	LC
+350	Eventual Safe States	Medium	LC
+351	Topological Sort (DFS Stack)	Medium	LC
+352	Course Schedule I	Medium	LC
+353	Course Schedule II	Medium	LC
+354	Alien Dictionary	Hard	LC
+355	Shortest Path in Undirected Graph	Medium	LC
+356	Shortest Path in DAG	Medium	LC
+357	Dijkstra's Algorithm	Medium	LC
+358	Shortest Path in Binary Matrix	Medium	LC
+359	Path with Minimum Effort	Medium	LC
+360	Cheapest Flights within K Stops	Medium	LC
+361	Network Delay Time	Medium	LC
+362	Number of Ways to Arrive at Destination	Medium	LC
+363	Minimum Multiplications to Reach End	Medium	LC
+364	Bellman Ford Algorithm	Medium	LC
+365	Floyd Warshall Algorithm	Medium	LC
+366	Find City with Smallest Neighbors	Medium	LC
+367	Minimum Spanning Tree (Prim's)	Medium	LC
+368	Disjoint Set (Union by Rank & Path Compression)	Medium	LC
+369	Number of Operations to Connect Network	Medium	LC
+370	Accounts Merge	Medium	LC
+371	Number of Islands II	Hard	LC
+372	Making a Large Island	Hard	LC
+373	Swim in Rising Water	Hard	LC
+374	Bridges in Graph (Tarjan's)	Hard	LC
+375	Articulation Points	Hard	LC
+376	Strongly Connected Components (Kosaraju's)	Hard	LC
+377	Word Ladder I	Hard	LC
+378	Word Ladder II	Hard	LC
+379	Number of Distinct Islands	Medium	LC
+380	Redundant Connection	Medium	LC
+381	Pacific Atlantic Water Flow	Medium	LC
+382	Steps by Knight	Medium	GFG
+383	Bipartite Graph Check (DSU)	Medium	LC
+384	Most Stones Removed	Medium	LC
+385	Satisfiability of Equality Equations	Medium	LC
+386	Optimize Water Distribution	Hard	LC
+387	Minimum Cost to Connect All Points	Medium	LC
+388	Topological Sorting (DFS)	Medium	GFG
+0 remaining
+389	Climbing Stairs	Easy	LC
+390	Frog Jump (DP-3)	Easy	GFG
+391	Frog Jump with K Distances (DP-4)	Medium	LC
+392	Max Sum of Non-Adjacent Elements — House Robber	Medium	LC
+393	House Robber II (Circular)	Medium	LC
+394	Ninja's Training	Medium	LC
+395	Min Cost Climbing Stairs	Easy	LC
+396	Decode Ways	Medium	LC
+397	Unique Paths in Grid	Medium	LC
+398	Unique Paths with Obstacles	Medium	LC
+399	Minimum Path Sum	Medium	LC
+400	Triangle (Min Path Sum)	Medium	LC
+401	Min Falling Path Sum	Medium	LC
+402	Min Falling Path Sum II	Hard	LC
+403	Cherry Pickup II (3D DP)	Hard	LC
+404	Subset Sum Equal to Target	Medium	LC
+405	Partition Equal Subset Sum	Medium	LC
+406	Partition with Minimum Difference	Medium	LC
+407	Count Subsets with Sum K	Medium	LC
+408	Target Sum (Count Partitions with Diff)	Medium	LC
+409	0/1 Knapsack	Medium	LC
+410	Coin Change (Min Coins)	Medium	LC
+411	Coin Change II (Count Ways)	Medium	LC
+412	Unbounded Knapsack	Medium	LC
+413	Rod Cutting Problem	Medium	LC
+414	Longest Common Subsequence (LCS)	Medium	LC
+415	Print LCS	Medium	LC
+416	Longest Common Substring	Medium	LC
+417	Longest Palindromic Subsequence	Medium	LC
+418	Min Insertions to Make Palindrome	Hard	LC
+419	Min Insertions/Deletions to Convert String	Medium	LC
+420	Shortest Common Supersequence	Medium	LC
+421	Edit Distance	Hard	LC
+422	Wildcard Matching	Hard	LC
+423	Distinct Subsequences	Hard	LC
+424	Stock Buy Sell II (Infinite)	Medium	LC
+425	Stock Buy Sell III (At Most 2)	Hard	LC
+426	Stock Buy Sell IV (At Most K)	Hard	LC
+427	Stock with Cooldown	Medium	LC
+428	Stock with Transaction Fee	Medium	LC
+429	LIS (Longest Increasing Subsequence)	Medium	LC
+430	Largest Divisible Subset	Medium	LC
+431	Longest String Chain	Medium	LC
+432	Longest Bitonic Subsequence	Hard	LC
+433	Number of LIS	Medium	LC
+434	Matrix Chain Multiplication	Hard	LC
+435	Minimum Cost to Cut a Stick	Hard	LC
+436	Burst Balloons	Hard	LC
+437	Palindrome Partitioning II (Min Cuts)	Hard	LC
+438	Partition Array for Max Sum	Medium	LC
+439	Evaluate Boolean Expression to True	Hard	LC
+440	Maximal Square	Medium	LC
+441	Word Break	Medium	LC
+442	Count Square Submatrices with All Ones	Medium	LC
+443	Nth Catalan	Medium	GFG
+444	MCM	Hard	GFG
+0 remaining
+445	Implement Trie I	Medium	LC
+446	Implement Trie II (countPrefix & countEndsWith)	Medium	CN
+447	Longest String with All Prefixes	Medium	CN
+448	Number of Distinct Substrings	Hard	CN
+449	Design Add & Search Words	Medium	LC
+450	Word Search II (Trie + BT)	Hard	LC
+451	Maximum XOR of Two Numbers in Array	Medium	LC
+0 remaining
+452	KMP Algorithm / Implement strStr()	Hard	LC
+453	Z-Algorithm	Hard	LC
+454	Shortest Palindrome (KMP)	Hard	LC
+455	Longest Happy Prefix (KMP)	Hard	LC
+456	Count and Say	Medium	LC
+457	Compare Version Numbers	Medium	LC
+458	String Matching in an Array	Easy	LC
+459	Minimum Add to Make Parentheses Valid	Medium	LC
+460	Robin-Karp Algorithm	Hard	GFG
