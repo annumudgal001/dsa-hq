@@ -14,6 +14,7 @@ const schema = new Schema({
   flags: { favourite: Boolean, highPriority: Boolean, interview: Boolean, frequentlyAsked: Boolean, bookmarked: Boolean },
   approaches: [approach],
   notes: String,
+  companies: [{ _id: false, name: String, frequency: Number }],
   revision: { last: Date, next: Date, note: String }
 }, { timestamps: true });
 export default mongoose.model('Question', schema);

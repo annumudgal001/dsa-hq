@@ -1,8 +1,10 @@
 import express from 'express';
+import path from 'node:path';
 import cookie from 'cookie-parser';
 import bcrypt from 'bcryptjs';
 import mongoose from 'mongoose';
-import { Admin } from './models/index.js';
+import { Admin, Term } from './models/index.js';
+import Question from './models/Question.js';
 import { auth, wrap } from './middleware/auth.js';
 import authRoutes from './routes/auth.js';
 import content from './routes/content.js';
@@ -15,6 +17,8 @@ if (!await Admin.exists({})) {
   if (!ADMIN_EMAIL || !ADMIN_PASSWORD) throw new Error('Set ADMIN_EMAIL and ADMIN_PASSWORD');
   await Admin.create({ email: ADMIN_EMAIL, hash: await bcrypt.hash(ADMIN_PASSWORD, 12), leetcode: 'AkshitMudgal001' });
 }
+// keeps the managed sheet list in step with sheets added by seed scripts
+for (const name of await Question.distinct('sources.name')) await Term.updateOne({ name, type: 'sources' }, {}, { upsert: true });
 const app = express();
 if (NODE_ENV === 'production') app.set('trust proxy', 1);
 app.use(cookie());
@@ -29,6 +33,7 @@ app.use('/api', auth, content);
 app.get('/api/sync', (req, res) => res.json(allowance(req.admin)));
 app.post('/api/sync', wrap(async (req, res) => res.json(await sync())));
 app.use(express.static('dist'));
+app.get(/^(?!\/api\/).*/, (req, res) => res.sendFile(path.resolve('dist/index.html')));
 app.use((err, req, res, next) => res.status(400).json({ error: err.code === 11000 ? 'That already exists' : 'Request failed: check the values' }));
 app.listen(PORT, () => console.log(`Open http://localhost:${PORT}`));
 const tick = () => autoSync().catch(e => console.error(e.message));

@@ -3,13 +3,15 @@
  "private": true,
  "type": "module",
  "scripts": {
+  "companies": "node --env-file=.env server/scripts/companies.js",
+  "infosys": "node --env-file=.env server/scripts/infosys.js",
   "build": "vite build",
-  "start": "npm run build && node server/index.js",
-  "import": "node server/scripts/import-sheets.js",
+  "start": "npm run build && node --env-file=.env server/index.js",
+  "import": "node --env-file=.env server/scripts/import-sheets.js",
   "seed": "npm run import && node --env-file=.env server/scripts/seed.js",
   "migrate": "node --env-file=.env server/scripts/migrate.js",
-  "serve": "node server/index.js"
- },
+  "serve": "node --env-file=.env server/index.js"
+},
  "dependencies": {
   "bcryptjs": "^2.4.3",
   "cookie-parser": "^1.4.7",

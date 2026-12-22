@@ -1,0 +1,27 @@
+{
+ "name": "dsa-hq",
+ "private": true,
+ "type": "module",
+ "scripts": {
+  "build": "vite build",
+  "start": "npm run build && node --env-file=.env server/index.js",
+  "import": "node --env-file=.env server/scripts/import-sheets.js",
+  "seed": "npm run import && node --env-file=.env server/scripts/seed.js",
+  "migrate": "node --env-file=.env server/scripts/migrate.js",
+  "serve": "node --env-file=.env server/index.js"
+},
+ "dependencies": {
+  "bcryptjs": "^2.4.3",
+  "cookie-parser": "^1.4.7",
+  "lucide-react": "^0.460.0",
+  "express": "^4.21.2",
+  "jsonwebtoken": "^9.0.2",
+  "mongoose": "^8.9.0",
+  "react": "^18.3.1",
+  "react-dom": "^18.3.1"
+ },
+ "devDependencies": {
+  "@vitejs/plugin-react": "^4.3.4",
+  "vite": "^6.0.0"
+ }
+}

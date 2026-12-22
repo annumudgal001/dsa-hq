@@ -22,7 +22,7 @@ export async function sync() {
     });
     if (!res.ok) throw new Error(`LeetCode returned ${res.status}`);
     const { data } = await res.json();
-    if (!data?.matchedUser) throw new Error('LeetCode user not found');
+    if (!data?.matchedUser) throw new Error(`LeetCode user "${a.leetcode}" not found. Fix the username in Admin`);
     const all = await Question.find({}, 'title platformLinks learningStatus');
     let matched = 0, skipped = 0;
     for (const s of data.recentAcSubmissionList) {
