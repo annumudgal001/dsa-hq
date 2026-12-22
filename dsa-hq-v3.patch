@@ -1,0 +1,302 @@
+diff --git a/client/src/components/Chip.jsx b/client/src/components/Chip.jsx
+index 63c449e..dc919a3 100644
+--- a/client/src/components/Chip.jsx
++++ b/client/src/components/Chip.jsx
+@@ -1,5 +1,5 @@
+ export default function Chip({ name, on, onClick }) {
+   const fixed = { Easy: 140, Medium: 45, Hard: 0 }[name];
+-  const hue = fixed ?? [...name].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 360, 7);
++  const hue = fixed ?? [...name].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 150, 7) + 170;
+   return <span className={'chip' + (on === false ? ' off' : '')} style={{ '--h': hue }} onClick={onClick}>{name}</span>;
+ }
+diff --git a/client/src/components/Footer.jsx b/client/src/components/Footer.jsx
+new file mode 100644
+index 0000000..565ab02
+--- /dev/null
++++ b/client/src/components/Footer.jsx
+@@ -0,0 +1,15 @@
++import { Github, Linkedin, Twitter, Instagram, Mail, Code2 } from 'lucide-react';
++import me from '../profile.json';
++const ICONS = { email: Mail, github: Github, linkedin: Linkedin, twitter: Twitter, instagram: Instagram, leetcode: Code2 };
++const List = ({ title, items }) => <div><h4>{title}</h4><ul>{items.map(x => <li key={x}>{x}</li>)}</ul></div>;
++export default function Footer() {
++  return <footer className="card">
++    <div className="row between"><div><h3>{me.name} <small>({me.alias})</small></h3><p>{me.title} · {me.location}</p></div>
++      <div className="row">{Object.entries(me.links).map(([k, url]) => { const I = ICONS[k] || Code2; return <a className="iconbtn" key={k} href={url} target="_blank" rel="noreferrer" aria-label={k} title={k}><I size={18} /></a>; })}</div></div>
++    <details><summary>About me</summary><div className="cards">
++      <List title="Experience" items={me.experience} /><List title="Education" items={me.education} /><List title="Certifications" items={me.certifications} /><List title="Current focus" items={me.focus} /><List title="Career interests" items={me.interests} />
++      <div><h4>Projects</h4><ul>{me.projects.map(p => <li key={p.name}>{p.name} · <a href={p.code} target="_blank" rel="noreferrer">code</a>{p.live && <> · <a href={p.live} target="_blank" rel="noreferrer">live</a></>}</li>)}</ul></div>
++    </div><p><b>Skills:</b> {me.skills.join(', ')}</p><p>Work base: {me.workLocation}. Languages: {me.languages.join(', ')}.</p></details>
++    <p>© {new Date().getFullYear()} {me.name} · DSA HQ</p>
++  </footer>;
++}
+diff --git a/client/src/main.jsx b/client/src/main.jsx
+index e9f4aac..ba5be99 100644
+--- a/client/src/main.jsx
++++ b/client/src/main.jsx
+@@ -5,7 +5,11 @@ import Dashboard from './pages/Dashboard';
+ import Questions from './pages/Questions';
+ import Notes from './pages/Notes';
+ import Admin from './pages/Admin';
++import Footer from './components/Footer';
++import me from './profile.json';
++import { LayoutDashboard, ListChecks, NotebookPen, Settings, SunMoon, LogOut } from 'lucide-react';
+ import './styles.css';
++const ICONS = { dashboard: LayoutDashboard, questions: ListChecks, notes: NotebookPen, admin: Settings };
+ const PAGES = { dashboard: Dashboard, questions: Questions, notes: Notes, admin: Admin };
+ function App() {
+   const [auth, setAuth] = useState(), [page, setPage] = useState(location.hash.slice(1)), [login, setLogin] = useState({ email: '', password: '' });
+@@ -17,10 +21,10 @@ function App() {
+     api('/profile').then(() => setAuth(true)).catch(() => setAuth(false));
+   }, []);
+   if (auth === undefined) return null;
+-  if (!auth) return <form className="card login" onSubmit={e => { e.preventDefault(); act(api('/login', 'POST', login)).then(() => setAuth(true)); }}><h1>DSA HQ</h1>{['email', 'password'].map(k => <input key={k} type={k} placeholder={k} required value={login[k]} onChange={e => setLogin({ ...login, [k]: e.target.value })} />)}<button className="primary">Log in</button></form>;
++  if (!auth) return <form className="card login" onSubmit={e => { e.preventDefault(); act(api('/login', 'POST', login)).then(() => setAuth(true)); }}><h1>DSA HQ</h1><p>Welcome back, {me.greetingName}!</p>{['email', 'password'].map(k => <input key={k} type={k} placeholder={k} required value={login[k]} onChange={e => setLogin({ ...login, [k]: e.target.value })} />)}<button className="primary">Log in</button></form>;
+   const Page = PAGES[page] || Dashboard;
+-  return <div className="shell"><nav><h1>DSA HQ</h1>{Object.keys(PAGES).map(k => <a key={k} href={'#' + k} className={Page === PAGES[k] ? 'active' : ''}>{k}</a>)}
+-    <button onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>Theme</button><button onClick={() => api('/logout', 'POST').then(() => setAuth(false))}>Log out</button></nav>
+-    <main><Page /></main></div>;
++  return <div className="shell"><nav><h1>DSA HQ</h1>{Object.keys(PAGES).map(k => { const I = ICONS[k]; return <a key={k} href={'#' + k} className={Page === PAGES[k] ? 'active' : ''}><I size={18} />{k}</a>; })}
++    <button onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}><SunMoon size={18} />Theme</button><button onClick={() => api('/logout', 'POST').then(() => setAuth(false))}><LogOut size={18} />Log out</button></nav>
++    <main><Page /><Footer /></main></div>;
+ }
+ createRoot(document.getElementById('root')).render(<App />);
+diff --git a/client/src/pages/Admin.jsx b/client/src/pages/Admin.jsx
+index abd3d49..ead6e1d 100644
+--- a/client/src/pages/Admin.jsx
++++ b/client/src/pages/Admin.jsx
+@@ -4,8 +4,15 @@ export default function Admin() {
+   const [me] = useData('/profile'), [terms = [], reload] = useData('/terms');
+   const [p, setP] = useState({}), [t, setT] = useState({ type: 'topics', name: '' });
+   useEffect(() => { if (me) setP(me); }, [me]);
++  const upload = async e => {
++    const file = e.target.files[0]; e.target.value = '';
++    if (!file) return;
++    try { const r = await api('/import-leetcode', 'POST', JSON.parse(await file.text())); alert(`${r.solved} solved on LeetCode, ${r.matched} found in your bank, ${r.updated} questions updated`); }
++    catch { alert('Import failed. Save the file while logged in to LeetCode and try again.'); }
++  };
+   return <>
+     <h2>Admin</h2>
++    <div className="card"><h3>Import solved problems</h3><p>Log in to LeetCode, open <a href="https://leetcode.com/api/problems/all/" target="_blank" rel="noreferrer">leetcode.com/api/problems/all</a>, press Ctrl+S, then choose that file.</p><input type="file" accept=".json,.txt" onChange={upload} /></div>
+     <form className="card" onSubmit={e => { e.preventDefault(); act(api('/profile', 'PATCH', p)).then(() => { alert('Saved'); setP({ ...p, current: '', password: '' }); }); }}>
+       {[['name', 'Name'], ['email', 'Email'], ['leetcode', 'LeetCode username'], ['current', 'Current password (required)'], ['password', 'New password (optional)']].map(([k, label]) => <label key={k}>{label} <input type={['current', 'password'].includes(k) ? 'password' : 'text'} required={k === 'current'} value={p[k] || ''} onChange={e => setP({ ...p, [k]: e.target.value })} /></label>)}
+       <button className="primary">Save profile</button></form>
+diff --git a/client/src/pages/Dashboard.jsx b/client/src/pages/Dashboard.jsx
+index c80813f..3285a76 100644
+--- a/client/src/pages/Dashboard.jsx
++++ b/client/src/pages/Dashboard.jsx
+@@ -1,16 +1,27 @@
+ import { useState } from 'react';
++import { RefreshCw, Flame } from 'lucide-react';
+ import { api, act, useData } from '../api';
++import me from '../profile.json';
++const greet = h => h < 5 ? 'Burning the midnight oil' : h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
++const Ring = ({ label, done, total }) => { const pct = total ? Math.round(done / total * 100) : 0; return <div className="card center"><div className="ring" style={{ '--p': pct }}><b>{pct}%</b></div><b>{label}</b><span>{done}/{total}</span></div>; };
++function Heatmap({ calendar }) {
++  const days = {};
++  for (const [t, n] of Object.entries(JSON.parse(calendar || '{}'))) days[new Date(t * 1000).toISOString().slice(0, 10)] = n;
++  const cells = Array.from({ length: 182 }, (_, i) => new Date(Date.now() - (181 - i) * 864e5).toISOString().slice(0, 10));
++  return <div className="card"><h3><Flame size={18} /> Submissions, last 26 weeks</h3><div className="heat">{cells.map(d => <i key={d} title={`${d}: ${days[d] || 0}`} data-l={Math.min(3, Math.ceil((days[d] || 0) / 2))} />)}</div></div>;
++}
+ export default function Dashboard() {
+   const [s, reload] = useData('/stats');
+   const [y, resync] = useData('/sync');
+   const [busy, setBusy] = useState(false);
+   const run = () => { setBusy(true); act(api('/sync', 'POST')).then(() => { resync(); reload(); }).finally(() => setBusy(false)); };
+   return <>
+-    <h2>Dashboard</h2>
+-    {y && <div className="card"><div className="row"><b>LeetCode</b><button className="primary" disabled={busy || !!y.next} onClick={run}>{busy ? 'Syncing…' : 'Sync now'}</button><span>{y.left} of {y.limit} syncs left (24 h)</span>{y.next && <span>next at {new Date(y.next).toLocaleTimeString()}</span>}</div>
+-      <p>{y.lastResult || 'Not synced yet'} {y.lastSync && '· ' + new Date(y.lastSync).toLocaleString()}</p>
+-      <div className="row">{y.profile?.map(p => <span key={p.difficulty}>{p.difficulty}: <b>{p.count}</b></span>)}</div></div>}
+-    {s && <><p>Revision due: {s.due}</p><div className="cards">{['total', 'difficulty', 'sheet', 'topic', 'pattern'].map(k => <div className="card" key={k}><h3>{k === 'total' ? 'Overall' : 'By ' + k}</h3>
+-      {s[k].map(x => <div key={x._id || 'none'}><div className="row between"><span>{x._id || (k === 'total' ? 'All questions' : 'Unrated')}</span><span>{x.done}/{x.total}</span></div><progress value={x.done} max={x.total} /></div>)}</div>)}</div></>}
++    <div className="card hero"><h2>{greet(new Date().getHours())}, {me.greetingName}! 👋</h2><p>{new Date().toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' })}{s && ` · ${s.due} due for revision`}</p></div>
++    {y && <div className="card"><div className="row"><b>LeetCode</b><button className="primary" disabled={busy || !!y.next} onClick={run}><RefreshCw size={16} /> {busy ? 'Syncing…' : 'Sync now'}</button><span>{y.left} of {y.limit} syncs left</span>{y.next && <span>next at {new Date(y.next).toLocaleTimeString()}</span>}</div>
++      <p>{y.lastResult || 'Not synced yet'}</p><div className="row">{y.profile?.map(p => <span className="chip" key={p.difficulty}>{p.difficulty}: {p.count}</span>)}</div></div>}
++    {y && <Heatmap calendar={y.calendar} />}
++    {s && <><div className="cards rings">{s.total.map(x => <Ring key="all" label="Overall" {...x} />)}{s.difficulty.map(x => <Ring key={x._id || 'u'} label={x._id || 'Unrated'} {...x} />)}</div>
++      {['sheet', 'topic', 'pattern'].map(k => <details className="card" key={k} open={k === 'sheet'}><summary>Progress by {k} ({s[k].length})</summary><div className="cards">
++        {s[k].map(x => <div key={x._id}><div className="row between"><span>{x._id}</span><b>{x.done}/{x.total}</b></div><progress value={x.done} max={x.total} /></div>)}</div></details>)}</>}
+   </>;
+ }
+diff --git a/client/src/profile.json b/client/src/profile.json
+new file mode 100644
+index 0000000..9dae3df
+--- /dev/null
++++ b/client/src/profile.json
+@@ -0,0 +1,9 @@
++{"greetingName":"Akshit","name":"Annu Mudgal","alias":"Akshit Mudgal","title":"Software Engineer / Full Stack Developer","location":"Bahadurgarh, Haryana, India","workLocation":"Gurugram, Haryana, India","languages":["English","Hindi","Haryanvi"],
++"links":{"email":"mailto:Akshitmudgal001@gmail.com","github":"https://github.com/annumudgal001","linkedin":"https://www.linkedin.com/in/annumudgal001/","twitter":"https://twitter.com/annumudgal001","instagram":"https://www.instagram.com/akshit_mudgal_/","leetcode":"https://leetcode.com/u/AkshitMudgal001/"},
++"focus":["Java DSA","Infosys DSE preparation","Backend engineering","Full-stack development"],
++"interests":["Software Development Engineer","Backend Developer","Java Developer","Full Stack Developer","MERN Developer"],
++"education":["MCA, K.R. Mangalam University, 2023–2025, CGPA 7.82","BCA, Maharshi Dayanand University, 2020–2023, 70%"],
++"experience":["Software Developer Intern, Infosys, Chandigarh, Jul 2025 – Jul 2026","Apprentice Web Developer (MERN), Byld Group, Gurugram, Jan 2025 – Jul 2025","AI/ML Intern, K.R. Mangalam University, Gurugram, Jul 2024 – Aug 2024"],
++"projects":[{"name":"Basic Portfolio","live":"https://annu-portfolio.onrender.com","code":"https://github.com/annumudgal001/basicportfolio"},{"name":"WorldAtlas-Annu","live":"https://worldatlas-annu.netlify.app/","code":"https://github.com/annumudgal001/WorldAtlas-Annu"},{"name":"Annu-Portfolio-React","live":"https://akshit001.netlify.app/","code":"https://github.com/annumudgal001/ReactPortfolioSPA"},{"name":"BlogAPI","live":"https://annu-blogapi.onrender.com/","code":"https://github.com/annumudgal001/BlogAPI"},{"name":"LiveTrack","code":"https://github.com/annumudgal001/LiveTrack"},{"name":"NeuraUser","code":"https://github.com/annumudgal001/NeuraUser"},{"name":"NOVA-Smart-Solution","code":"https://github.com/annumudgal001/NOVA-Smart-Solution"}],
++"skills":["Java","JavaScript (ES6+)","Python","C++","HTML5","CSS3","SCSS","React","Redux","Angular","Node.js","Express.js","MongoDB","Mongoose","PostgreSQL","REST APIs","Git","GitHub","NPM","Linux","WebSockets","TensorFlow"],
++"certifications":["DSA Part 1","DBMS Part 1","DBMS Part 2","Java Programming","OOPS Python"]}
+diff --git a/client/src/styles.css b/client/src/styles.css
+index 654d224..b207539 100644
+--- a/client/src/styles.css
++++ b/client/src/styles.css
+@@ -1,18 +1,29 @@
+-:root{color-scheme:dark;--bg:#090a0f;--card:#13151d;--text:#e9eaf0;--line:#262a37;--accent:#6d5efc}
+-[data-theme=light]{color-scheme:light;--bg:#f5f6fa;--card:#fff;--text:#171923;--line:#e1e4ee}
+-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 Inter,system-ui,sans-serif}
+-input,select,textarea,button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 11px}
+-textarea{min-height:90px}button{cursor:pointer}.primary{background:var(--accent);border-color:var(--accent);color:#fff}button:disabled{opacity:.5}a{color:var(--accent)}
+-.shell{display:flex;min-height:100vh}nav{width:200px;padding:16px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+-nav a{padding:8px 12px;border-radius:8px;text-decoration:none;text-transform:capitalize;color:inherit}nav a.active{background:var(--accent);color:#fff}
+-main{flex:1;padding:24px;min-width:0}h3,h2{text-transform:capitalize}
+-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0}.between{justify-content:space-between}
+-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px}
+-form.card,.modal form{display:flex;flex-direction:column;gap:8px}
+-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
+-.link{border:0;padding:0;background:none;font-weight:600;text-align:left}
+-.chip{--h:250;padding:1px 9px;border-radius:99px;font-size:12px;cursor:default;background:hsl(var(--h) 75% 50%/.18);border:1px solid hsl(var(--h) 70% 50%/.6)}.chip.off{opacity:.35}
+-progress{width:100%;height:6px;accent-color:var(--accent)}.pre{white-space:pre-wrap}
+-.modal{position:fixed;inset:0;background:#0009;overflow:auto;padding:20px}.modal form{max-width:720px;margin:auto}
+-.login{max-width:340px;margin:15vh auto}
+-@media(max-width:700px){.shell{flex-direction:column}nav{width:auto;flex-direction:row;flex-wrap:wrap;align-items:center}main{padding:12px}}
++:root{color-scheme:light;--bg:#fdf6e3;--card:#fff;--text:#111;--ink:#111;--accent:#ffd23f;--hi:#7c5cff}
++[data-theme=dark]{color-scheme:dark;--bg:#14121c;--card:#211e2e;--text:#f7f4ea;--ink:#f7f4ea}
++*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 'Space Grotesk',system-ui,sans-serif}
++h1,h2,h3{font-weight:800;line-height:1.2;text-transform:capitalize}a{color:inherit}svg{vertical-align:-3px;flex:none}
++input,select,textarea,button,.iconbtn{font:inherit;color:var(--text);background:var(--card);border:2px solid var(--ink);border-radius:8px;padding:8px 12px;max-width:100%}
++button,.iconbtn{cursor:pointer;font-weight:700;box-shadow:3px 3px 0 var(--ink);display:inline-flex;align-items:center;gap:6px;justify-content:center}
++button:active{transform:translate(3px,3px);box-shadow:none}:focus-visible{outline:3px solid var(--hi);outline-offset:2px}button:disabled{opacity:.5}
++.primary,nav a.active{background:var(--accent);color:#111}textarea{min-height:90px}
++.card{background:var(--card);border:2px solid var(--ink);border-radius:12px;box-shadow:5px 5px 0 var(--ink);padding:16px;margin-bottom:18px;min-width:0}
++.hero{background:var(--hi);color:#fff}.hero h2{margin:0}
++.shell{display:flex;min-height:100vh}nav{width:210px;flex:none;padding:16px;border-right:3px solid var(--ink);display:flex;flex-direction:column;gap:10px;position:sticky;top:0;height:100vh}
++nav a{display:flex;gap:8px;padding:8px 12px;border:2px solid transparent;border-radius:8px;text-decoration:none;text-transform:capitalize;font-weight:700}nav a.active{border-color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
++main{flex:1;min-width:0;padding:24px;max-width:1200px;margin:auto}
++.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0}.between{justify-content:space-between}
++form.card,.modal form{display:flex;flex-direction:column;gap:10px}label{min-width:0}
++.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:16px}.list .card{padding:12px 16px;margin-bottom:12px}
++.rings{grid-template-columns:repeat(auto-fit,minmax(130px,1fr));margin-bottom:18px}.rings .card{margin:0}.center{display:flex;flex-direction:column;align-items:center;gap:4px}
++.ring{width:84px;height:84px;border-radius:50%;border:2px solid var(--ink);background:conic-gradient(var(--hi) calc(var(--p)*1%),var(--bg) 0);display:grid;place-items:center}
++.ring b{background:var(--card);width:58px;height:58px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--ink)}
++.heat{display:grid;grid-template-rows:repeat(7,12px);grid-auto-flow:column;grid-auto-columns:12px;gap:3px;overflow-x:auto;padding-bottom:6px}
++.heat i{background:var(--bg);border:1px solid var(--ink);border-radius:2px}.heat [data-l="1"]{background:#9be9a8}.heat [data-l="2"]{background:#40c463}.heat [data-l="3"]{background:#216e39}
++summary{cursor:pointer;font-weight:800;text-transform:capitalize}
++progress{width:100%;height:14px;appearance:none;border:2px solid var(--ink);border-radius:6px;background:var(--bg);overflow:hidden}progress::-webkit-progress-bar{background:var(--bg)}progress::-webkit-progress-value{background:var(--hi)}progress::-moz-progress-bar{background:var(--hi)}
++.chip{--h:250;display:inline-block;padding:1px 10px;border:2px solid var(--ink);border-radius:99px;font-size:12px;font-weight:700;background:hsl(var(--h) 85% 72%);color:#111}.chip.off{opacity:.35}
++.link{border:0;box-shadow:none;padding:0;background:none;text-align:left;justify-content:start}
++.modal{position:fixed;inset:0;background:#000a;overflow:auto;padding:14px;z-index:5}.modal form{max-width:720px;margin:auto}
++.login{max-width:360px;margin:12vh auto;width:92%}.pre{white-space:pre-wrap;overflow-wrap:anywhere}footer{margin-top:30px;overflow-wrap:anywhere}
++@media(max-width:760px){.shell{display:block}nav{position:fixed;top:auto;bottom:0;left:0;right:0;width:auto;height:auto;z-index:4;flex-direction:row;gap:4px;padding:6px;background:var(--card);border:0;border-top:3px solid var(--ink);overflow-x:auto}
++nav h1{display:none}nav a,nav button{flex:1 0 auto;flex-direction:column;align-items:center;gap:0;font-size:11px;padding:5px 8px}main{padding:14px 14px 90px}.row>input,.row>select{flex:1 1 140px}}
+diff --git a/package.json b/package.json
+index ac24fc7..f72662a 100644
+--- a/package.json
++++ b/package.json
+@@ -13,6 +13,7 @@
+  "dependencies": {
+   "bcryptjs": "^2.4.3",
+   "cookie-parser": "^1.4.7",
++  "lucide-react": "^0.460.0",
+   "express": "^4.21.2",
+   "jsonwebtoken": "^9.0.2",
+   "mongoose": "^8.9.0",
+diff --git a/server/index.js b/server/index.js
+index 4fef405..6c1a792 100644
+--- a/server/index.js
++++ b/server/index.js
+@@ -6,6 +6,7 @@ import { Admin } from './models/index.js';
+ import { auth, wrap } from './middleware/auth.js';
+ import authRoutes from './routes/auth.js';
+ import content from './routes/content.js';
++import { importSolved } from './services/importSolved.js';
+ import { sync, allowance, autoSync } from './services/leetcode.js';
+ const { MONGODB_URI, ADMIN_EMAIL, ADMIN_PASSWORD, JWT_SECRET, CRON_SECRET, PORT = 5000, NODE_ENV } = process.env;
+ if (!MONGODB_URI || !(JWT_SECRET?.length >= 32)) throw new Error('Set MONGODB_URI and a JWT_SECRET of 32+ characters');
+@@ -16,7 +17,9 @@ if (!await Admin.exists({})) {
+ }
+ const app = express();
+ if (NODE_ENV === 'production') app.set('trust proxy', 1);
+-app.use(express.json({ limit: '200kb' }), cookie());
++app.use(cookie());
++app.post('/api/import-leetcode', auth, express.json({ limit: '10mb' }), wrap(async (req, res) => res.json(await importSolved(req.body))));
++app.use(express.json({ limit: '200kb' }));
+ app.post('/api/cron', wrap(async (req, res) => {
+   if (!CRON_SECRET || req.get('x-cron-secret') !== CRON_SECRET) return res.sendStatus(403);
+   res.json(await sync());
+diff --git a/server/models/index.js b/server/models/index.js
+index f6be190..9e7fb53 100644
+--- a/server/models/index.js
++++ b/server/models/index.js
+@@ -2,5 +2,5 @@ import mongoose from 'mongoose';
+ const model = (name, def) => mongoose.model(name, new mongoose.Schema(def, { timestamps: true }));
+ export const Term = model('Term', { name: { type: String, required: true, trim: true }, type: { type: String, enum: ['topics', 'patterns'], required: true } });
+ export const Note = model('Note', { title: { type: String, required: true }, category: { type: String, default: 'General' }, body: String });
+-export const Admin = model('Admin', { email: String, name: String, hash: String, version: { type: Number, default: 0 }, leetcode: String, runs: [Date], lastSync: Date, lastResult: String, profile: Object });
++export const Admin = model('Admin', { email: String, name: String, hash: String, version: { type: Number, default: 0 }, leetcode: String, runs: [Date], lastSync: Date, lastResult: String, profile: Object, calendar: String });
+ export const Submission = model('Submission', { submissionId: { type: String, unique: true }, slug: String, title: String, at: Date, question: { type: mongoose.Schema.Types.ObjectId, ref: 'Question' } });
+diff --git a/server/services/importSolved.js b/server/services/importSolved.js
+new file mode 100644
+index 0000000..8eed874
+--- /dev/null
++++ b/server/services/importSolved.js
+@@ -0,0 +1,22 @@
++import Question from '../models/Question.js';
++const norm = s => s.toLowerCase().replace(/\(.*?\)/g, '').replace(/&/g, 'and').replace(/\s+i$/, '').replace(/[^a-z0-9]/g, '');
++// Takes the JSON saved from https://leetcode.com/api/problems/all/ while logged in
++export async function importSolved(body) {
++  if (!body?.user_name || !Array.isArray(body.stat_status_pairs)) throw new Error('not a logged-in file');
++  const all = await Question.find({}, 'title difficulty learningStatus platformLinks');
++  let solved = 0, matched = 0, updated = 0;
++  for (const p of body.stat_status_pairs) {
++    const slug = p.stat.question__title_slug, ac = p.status === 'ac';
++    const keys = [norm(p.stat.question__title), norm(slug)];
++    const hits = all.filter(q => q.platformLinks.some(l => l.slug === slug) || (!q.platformLinks.some(l => l.platform === 'LeetCode') && keys.includes(norm(q.title))));
++    if (ac) { solved++; if (hits.length) matched++; }
++    for (const q of hits) {
++      const set = {};
++      if (!q.difficulty) set.difficulty = ['Easy', 'Medium', 'Hard'][p.difficulty.level - 1];
++      if (ac) { set.platformStatus = 'Accepted'; if (['Not Started', 'Attempted'].includes(q.learningStatus)) set.learningStatus = 'Solved Independently'; updated++; }
++      if (!q.platformLinks.some(l => l.slug === slug)) set.$push = { platformLinks: { platform: 'LeetCode', slug, url: `https://leetcode.com/problems/${slug}/` } };
++      if (Object.keys(set).length) await Question.updateOne({ _id: q._id }, set);
++    }
++  }
++  return { solved, matched, updated };
++}
+diff --git a/server/services/leetcode.js b/server/services/leetcode.js
+index 22069ef..0594998 100644
+--- a/server/services/leetcode.js
++++ b/server/services/leetcode.js
+@@ -5,7 +5,7 @@ const norm = s => s.toLowerCase().replace(/\(.*?\)/g, '').replace(/[^a-z0-9]/g,
+ export function allowance(a) {
+   const runs = a.runs.filter(d => Date.now() - d < DAY);
+   const next = runs.length >= LIMIT ? +runs[0] + DAY : runs.length ? +runs.at(-1) + COOLDOWN : 0;
+-  return { left: LIMIT - runs.length, limit: LIMIT, next: next > Date.now() ? new Date(next) : null, lastSync: a.lastSync, lastResult: a.lastResult, profile: a.profile };
++  return { left: LIMIT - runs.length, limit: LIMIT, next: next > Date.now() ? new Date(next) : null, lastSync: a.lastSync, lastResult: a.lastResult, profile: a.profile, calendar: a.calendar };
+ }
+ let busy = false;
+ export async function sync() {
+@@ -18,7 +18,7 @@ export async function sync() {
+     const res = await fetch('https://leetcode.com/graphql', {
+       method: 'POST', signal: AbortSignal.timeout(15000),
+       headers: { 'Content-Type': 'application/json', Referer: 'https://leetcode.com' },
+-      body: JSON.stringify({ variables: { u: a.leetcode }, query: 'query($u:String!){matchedUser(username:$u){submitStatsGlobal{acSubmissionNum{difficulty count}}} recentAcSubmissionList(username:$u,limit:20){id title titleSlug timestamp}}' })
++      body: JSON.stringify({ variables: { u: a.leetcode }, query: 'query($u:String!){matchedUser(username:$u){submitStatsGlobal{acSubmissionNum{difficulty count}} userCalendar{submissionCalendar}} recentAcSubmissionList(username:$u,limit:20){id title titleSlug timestamp}}' })
+     });
+     if (!res.ok) throw new Error(`LeetCode returned ${res.status}`);
+     const { data } = await res.json();
+@@ -31,14 +31,15 @@ export async function sync() {
+       matched++;
+       if (await Submission.exists({ submissionId: s.id })) continue;
+       const update = { platformStatus: 'Accepted' };
+-      if (['Not Started', 'Attempted'].includes(q.learningStatus)) update.learningStatus = 'Solved with Help';
++      if (['Not Started', 'Attempted'].includes(q.learningStatus)) update.learningStatus = 'Solved Independently';
+       if (!q.platformLinks.some(l => l.platform === 'LeetCode')) update.$push = { platformLinks: { platform: 'LeetCode', slug: s.titleSlug, url: `https://leetcode.com/problems/${s.titleSlug}/` } };
+       await Question.updateOne({ _id: q._id }, update);
+       await Submission.create({ submissionId: s.id, slug: s.titleSlug, title: s.title, at: new Date(s.timestamp * 1000), question: q._id });
+     }
+     a.profile = data.matchedUser.submitStatsGlobal.acSubmissionNum;
++    a.calendar = data.matchedUser.userCalendar?.submissionCalendar;
+     a.lastSync = new Date();
+-    a.lastResult = `${matched} matched, ${skipped} not in your bank`;
++    a.lastResult = data.recentAcSubmissionList.length ? `${matched} matched, ${skipped} not in your bank` : 'No recent solves returned: turn on "Display my submission history" in LeetCode privacy settings';
+     await a.save();
+   } catch (e) { a.lastResult = 'Failed: ' + e.message; await a.save(); }
+   finally { busy = false; }
