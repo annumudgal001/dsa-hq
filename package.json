@@ -4,7 +4,7 @@
  "type": "module",
  "scripts": {
   "build": "vite build",
-  "start": "vite build && node --env-file=.env server/index.js",
+  "start": "npm run build && node server/index.js",
   "import": "node server/scripts/import-sheets.js",
   "seed": "npm run import && node --env-file=.env server/scripts/seed.js",
   "migrate": "node --env-file=.env server/scripts/migrate.js",
